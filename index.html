@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giles' Odyssey - jugar en el navegador</title>
+<style>
+  :root { --fondo: #0b1020; --texto: #e8ecf6; --apagado: #9aa5c2; --acento: #e8a23a; --caja: #151c33; --borde: #2a3558; }
+  @media (prefers-color-scheme: light) {
+    :root { --fondo: #f3f5fb; --texto: #14182b; --apagado: #55607f; --acento: #b4690e; --caja: #ffffff; --borde: #c9d0e6; }
+  }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { margin: 0 0 4px; font-size: 1.9rem; }
+  .sub { color: var(--apagado); margin: 0 0 24px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
+  a.boton { display: inline-block; padding: 14px 22px; border-radius: 10px; background: var(--acento); color: #14100a;
+            font-weight: 700; text-decoration: none; }
+  a.boton:hover { filter: brightness(1.1); }
+  section { background: var(--caja); border: 1px solid var(--borde); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; }
+  h2 { margin: 0 0 8px; font-size: 1.05rem; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 3px 0; vertical-align: top; }
+  td:first-child { color: var(--apagado); width: 38%; }
+  .nota { color: var(--apagado); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Giles' Odyssey</h1>
+  <p class="sub">Demo para MSX2 &middot; (C) 2026 Bit Knights &middot; se juega aqui mismo, con el emulador <a href="https://webmsx.org" style="color:inherit">WebMSX</a></p>
+
+  <div class="botones">
+    <a class="boton" id="es" href="#">Jugar en espa&ntilde;ol</a>
+    <a class="boton" id="en" href="#">Play in English</a>
+  </div>
+
+  <section>
+    <h2>Controles / Controls</h2>
+    <table>
+      <tr><td>Mover / Move</td><td>Cursores / Arrow keys</td></tr>
+      <tr><td>Disparar / Shoot</td><td>ESPACIO / SPACE o Z (con ARRIBA, dispara hacia arriba)</td></tr>
+      <tr><td>Saltar / Jump</td><td>M o SHIFT</td></tr>
+      <tr><td>Pausa / Pause</td><td>F1</td></tr>
+      <tr><td>Salir al menu / Back to menu</td><td>ESC</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="nota">ES: el juego tarda unos segundos en cargar (primero el logo de Bit Knights). Haz clic en la pantalla del emulador
+    para activar el sonido. La partida guardada vive en el navegador solo mientras no cierres ni recargues la pagina.</p>
+    <p class="nota">EN: the game takes a few seconds to load (the Bit Knights logo comes first). Click on the emulator screen to enable
+    sound. Saved games live in the emulator only until you close or reload the page.</p>
+  </section>
+</main>
+<script>
+  // El disco esta junto a esta pagina: la URL se calcula sola (da igual el repositorio o el usuario de GitHub)
+  var WEBMSX = "https://webmsx.org/?MACHINE=MSX2&PRESETS=HARDDISK,RAM512,MSXMUSIC&MEDIA_CHANGE_DISABLED=true&HARDDISK=";
+  ["es", "en"].forEach(function (lang) {
+    var disco = new URL("giles_" + lang + ".zip", location.href).href;
+    document.getElementById(lang).href = WEBMSX + encodeURIComponent(disco);
+  });
+</script>
+</body>
+</html>
